@@ -1,0 +1,97 @@
+<div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+<aside id="app-sidebar" class="app-sidebar" aria-label="Navigasi utama">
+  <a class="sidebar-brand" href="/">
+    <span class="brand-mark">W</span>
+    <span><strong>Akur Art Photo</strong><small>Work Dashboard</small></span>
+  </a>
+  <button id="sidebar-collapse" class="sidebar-collapse" type="button" aria-label="Sembunyikan menu" aria-expanded="true" title="Sembunyikan menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+  <div class="sidebar-section-label">MENU UTAMA</div>
+  <nav class="sidebar-nav">
+    <a class="sidebar-link <%= activePage === 'dashboard' ? 'active' : '' %>" href="/" title="Dashboard" aria-label="Dashboard">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>
+      <span>Dashboard</span><% if (activePage === 'dashboard') { %><i></i><% } %>
+    </a>
+    <a class="sidebar-link <%= activePage === 'chats' ? 'active' : '' %>" href="/chats" title="Live chats" aria-label="Live chats">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11.2 6.5L4 19l1.1-4.3A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11.5h8M8 8.5h5"/></svg>
+      <span>Live chats</span><% if (activePage === 'chats') { %><i></i><% } %>
+    </a>
+    <a class="sidebar-link <%= activePage === 'whatsapp' ? 'active' : '' %>" href="/whatsapp-connect" title="Koneksi WhatsApp" aria-label="Koneksi WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20l1.2-4.5A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M9 8.5c.5 2.5 2 4 4.5 4.5l1.2-1.2 2 .8c-.2 1.5-1.2 2.4-2.7 2.4-3.4-.3-6.4-3.3-6.7-6.7 0-1.5.9-2.5 2.4-2.7l.8 2L9 8.5Z"/></svg>
+      <span>Koneksi WhatsApp</span><% if (activePage === 'whatsapp') { %><i></i><% } %>
+    </a>
+  </nav>
+  <div class="sidebar-section-label sidebar-pitching-label">PITCHING</div>
+  <nav class="sidebar-nav">
+    <a class="sidebar-link <%= activePage === 'pitching' ? 'active' : '' %>" href="/pitching/clients" title="Clients Pitching" aria-label="Clients Pitching">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18.5 9.5 13l3.5 3.5L20 9.5"/><path d="M14 9.5h6v6"/><path d="M4 21h16"/></svg>
+      <span>Clients Pitching</span><% if (activePage === 'pitching') { %><i></i><% } %>
+    </a>
+  </nav>
+  <div class="sidebar-section-label sidebar-clients-label">CLIENTS</div>
+  <nav class="sidebar-nav">
+    <a class="sidebar-link <%= activePage === 'clients' ? 'active' : '' %>" href="/clients" title="Data Clients" aria-label="Data Clients">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.4-3.4 2.4-5.2 6-5.2s5.6 1.8 6 5.2M16 5.2a3.5 3.5 0 0 1 0 6.7M17 15c2.4.5 3.7 2.1 4 5"/></svg>
+      <span>Data Clients</span><% if (activePage === 'clients') { %><i></i><% } %>
+    </a>
+    <a class="sidebar-link <%= activePage === 'album' ? 'active' : '' %>" href="/clients/album" title="Status Output" aria-label="Status Output">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m5 17 5-5 3 3 2-2 4 4"/></svg>
+      <span>Status Output</span><% if (activePage === 'album') { %><i></i><% } %>
+    </a>
+    <a class="sidebar-link <%= activePage === 'soft-files' ? 'active' : '' %>" href="/clients/soft-files" title="Data Soft File" aria-label="Data Soft File">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M8 13h8M8 17h8"/></svg>
+      <span>Data Soft File</span><% if (activePage === 'soft-files') { %><i></i><% } %>
+    </a>
+  </nav>
+  <div class="sidebar-section-label sidebar-progress-label">PROGRESS</div>
+  <nav class="sidebar-nav">
+    <a class="sidebar-link <%= activePage === 'progress-album' ? 'active' : '' %>" href="/progress/album" title="Album" aria-label="Album">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m5 17 5-5 3 3 2-2 4 4"/></svg>
+      <span>Album</span><% if (activePage === 'progress-album') { %><i></i><% } %>
+    </a>
+    <a class="sidebar-link <%= activePage === 'progress-video' ? 'active' : '' %>" href="/progress/video" title="Video" aria-label="Video">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg>
+      <span>Video</span><% if (activePage === 'progress-video') { %><i></i><% } %>
+    </a>
+    <a class="sidebar-link <%= activePage === 'progress-cetakan' ? 'active' : '' %>" href="/progress/cetakan" title="Percetakan" aria-label="Percetakan">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7zM17 11h.01"/></svg>
+      <span>Percetakan</span><% if (activePage === 'progress-cetakan') { %><i></i><% } %>
+    </a>
+  </nav>
+  <div class="sidebar-section-label sidebar-finance-label">FINANCE</div>
+  <nav class="sidebar-nav">
+    <a class="sidebar-link <%= activePage === 'finance-invoice' ? 'active' : '' %>" href="/finance/invoice" title="Invoice" aria-label="Invoice">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+      <span>Invoice</span><% if (activePage === 'finance-invoice') { %><i></i><% } %>
+    </a>
+    <a class="sidebar-link <%= activePage === 'finance-payment' ? 'active' : '' %>" href="/finance/client-payment" title="Client Payment" aria-label="Client Payment">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+      <span>Client Payment</span><% if (activePage === 'finance-payment') { %><i></i><% } %>
+    </a>
+  </nav>
+  <div class="sidebar-spacer"></div>
+  <div class="sidebar-section-label">AKUN</div>
+  <nav class="sidebar-nav">
+    <a class="sidebar-link <%= activePage === 'settings' ? 'active' : '' %>" href="/settings" title="Pengaturan" aria-label="Pengaturan">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg>
+      <span>Pengaturan</span><% if (activePage === 'settings') { %><i></i><% } %>
+    </a>
+  </nav>
+  <div class="sidebar-help"><span class="help-icon">?</span><div><strong>Butuh bantuan?</strong><small>Kelola inbox Anda di sini.</small></div></div>
+  <div class="sidebar-account">
+    <div class="account-avatar"><%= (user.fullName || user.username || 'A').slice(0,1).toUpperCase() %></div>
+    <div class="account-info"><strong><%= user.fullName || user.username %></strong><small>Administrator</small></div>
+    <button id="logout-button" class="logout-button" title="Logout" aria-label="Logout">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>
+    </button>
+  </div>
+</aside>
+<header class="app-topbar">
+  <div class="topbar-left">
+    <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Buka navigasi" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div><span class="topbar-eyebrow">WHATSAPP LEAD DESK</span><h2><%= activePage === 'dashboard' ? 'Dashboard' : activePage === 'chats' ? 'Live chats' : activePage === 'clients' ? 'Data Clients' : activePage === 'pitching' ? 'Clients Pitching' : activePage === 'album' ? 'Status Output' : activePage === 'soft-files' ? 'Data Soft File' : activePage === 'progress-album' ? 'Progress Album' : activePage === 'progress-video' ? 'Progress Video' : activePage === 'progress-cetakan' ? 'Progress Percetakan' : activePage === 'finance-invoice' ? 'Invoice' : activePage === 'finance-payment' ? 'Client Payment' : activePage === 'settings' ? 'Pengaturan' : 'Koneksi WhatsApp' %></h2></div>
+  </div>
+  <div class="topbar-right"><span class="topbar-live"><span class="live-dot"></span>Live workspace</span><span id="connection-badge" class="badge badge-muted">Checking…</span><button class="theme-toggle" type="button" data-theme-toggle aria-label="Ganti tema"><svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.7 8.7 0 1 0 12 12Z"/></svg><span class="theme-label">Bright mode</span></button></div>
+</header>
+<script src="/assets/nav.js" defer></script>

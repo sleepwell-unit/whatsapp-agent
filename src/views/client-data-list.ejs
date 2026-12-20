@@ -1,0 +1,31 @@
+<%- include('partials/head', { title }) %><%- include('partials/nav', { user, activePage }) %>
+<main class="app-main space-y-6 px-5 py-8" data-client-data-type="<%= listType %>">
+  <section class="flex flex-wrap items-end justify-between gap-4">
+    <div><p class="text-sm text-emerald-400">Clients</p><h1 class="mt-1 text-3xl font-bold"><%= title %></h1><p class="mt-2 text-sm text-slate-400"><%= description %></p></div>
+    <span id="client-data-sync" class="text-xs text-slate-500">Memuat data...</span>
+  </section>
+  <section class="panel">
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-3"><div><h2 class="text-lg font-semibold">Daftar <%= title.toLowerCase() %></h2><p class="mt-1 text-xs text-slate-500">Data tersinkron otomatis setiap 15 detik.</p></div><input id="client-data-search" class="field max-w-sm" placeholder="Cari nama atau nomor WhatsApp..."></div>
+    <% if (listType === 'soft-files') { %><div id="client-data-tabs" class="client-category-tabs" role="tablist" aria-label="Kategori layanan"></div><% } %>
+    <div class="clients-table-wrap"><table class="clients-table"><thead><tr id="client-data-head"></tr></thead><tbody id="client-data-rows"><tr><td class="empty-cell">Memuat data...</td></tr></tbody></table></div>
+  </section>
+</main>
+<div id="client-link-modal" class="client-link-modal" hidden>
+  <section class="client-link-dialog" role="dialog" aria-modal="true" aria-labelledby="client-link-modal-title">
+    <header class="client-link-header"><h2 id="client-link-modal-title" class="text-lg font-semibold">Masukan Link</h2><button id="client-link-modal-close" class="client-link-close" type="button" aria-label="Tutup">×</button></header>
+    <form id="client-link-form" class="client-link-form"><label id="client-link-input-label" for="client-link-input" class="text-sm text-slate-400">URL Link</label><input id="client-link-input" class="field" type="text" inputmode="url" placeholder="https://..."><textarea id="client-link-textarea" class="field client-long-text-input" rows="7" maxlength="20000" placeholder="Masukan informasi foto group..." hidden></textarea><p id="client-link-error" class="client-link-error" role="alert"></p><div class="client-link-actions"><button id="client-link-modal-cancel" class="client-link-cancel" type="button">Batal</button><button id="client-link-save" class="client-link-save" type="submit">Simpan</button></div></form>
+  </section>
+</div>
+<div id="foto-group-modal" class="client-link-modal" hidden>
+  <section class="client-link-dialog" role="dialog" aria-modal="true" aria-labelledby="foto-group-modal-title">
+    <header class="client-link-header"><h2 id="foto-group-modal-title" class="text-lg font-semibold">Foto Group</h2><button id="foto-group-modal-close" class="client-link-close" type="button" aria-label="Tutup">×</button></header>
+    <div id="foto-group-modal-content" class="client-foto-group-view"></div>
+  </section>
+</div>
+<div id="wa-history-modal" class="chat-modal" hidden>
+  <section class="chat-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="wa-history-title">
+    <header class="chat-modal-header"><h2 id="wa-history-title" class="text-lg font-semibold">Riwayat chat</h2><button id="wa-history-close" class="chat-modal-close" type="button" aria-label="Tutup riwayat">×</button></header>
+    <div id="wa-history-messages" class="chat-modal-messages"><p class="text-sm text-slate-500">Pilih nomor WhatsApp.</p></div>
+  </section>
+</div>
+<script src="/assets/client-data-list.js?v=20261218-1" defer></script></body></html>

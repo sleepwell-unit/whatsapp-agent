@@ -1,0 +1,13 @@
+﻿<%- include('partials/head', { title: 'Live chats' }) %><%- include('partials/nav', { user, activePage }) %>
+<main class="app-main space-y-6 px-5 py-8">
+  <section><p class="text-sm text-emerald-400">Inbox langsung</p><h1 class="mt-1 text-3xl font-bold">Live chats</h1><p class="mt-2 text-sm text-slate-400">Klik kartu percakapan untuk membuka riwayat dan membalas chat. <span id="sync-time">Menunggu sinkronisasi...</span></p></section>
+  <section class="panel"><div class="mb-5 flex flex-wrap items-center justify-between gap-3"><h2 class="text-lg font-semibold">Percakapan</h2><input id="chat-search" class="field max-w-sm" placeholder="Cari nama, nomor, atau isi chat..."></div><div id="chat-list" class="space-y-3"><p class="text-sm text-slate-500">Memuat chat...</p></div></section>
+</main>
+<div id="chat-modal" class="chat-modal" hidden>
+  <section class="chat-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="chat-modal-title">
+    <header class="chat-modal-header"><div><h2 id="chat-modal-title" class="text-lg font-semibold">Chat</h2><p id="chat-modal-phone" class="mt-1 text-xs text-slate-400"></p></div><button id="chat-modal-close" class="chat-modal-close" type="button" aria-label="Tutup chat">×</button></header>
+    <div id="chat-modal-messages" class="chat-modal-messages"><p class="text-sm text-slate-500">Pilih percakapan.</p></div>
+    <form id="chat-reply-form" class="chat-reply-form"><p id="chat-reply-error" class="chat-reply-error" role="alert"></p><textarea id="chat-reply-input" class="field chat-reply-input" rows="2" maxlength="4000" placeholder="Tulis balasan..." required></textarea><button id="chat-reply-send" class="chat-reply-send" type="submit">Kirim</button></form>
+  </section>
+</div>
+<script src="/assets/chats.js?v=20261217-5" defer></script></body></html>

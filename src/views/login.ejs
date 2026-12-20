@@ -1,0 +1,14 @@
+<%- include('partials/head', { title: 'Login' }) %>
+<button class="theme-toggle theme-toggle-login" type="button" data-theme-toggle aria-label="Ganti tema"><svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.7 8.7 0 1 0 12 12Z"/></svg><span class="theme-label">Bright mode</span></button>
+<main class="grid min-h-screen place-items-center px-4">
+  <section class="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-8 shadow-2xl">
+    <div class="mb-8"><p class="text-sm font-semibold uppercase tracking-[.2em] text-emerald-400">WhatsApp Lead Desk</p><h1 class="mt-3 text-3xl font-bold">Masuk ke dashboard</h1><p class="mt-2 text-slate-400">Gunakan akun administrator Anda.</p></div>
+    <form id="login-form" class="space-y-5">
+      <label class="block text-sm">Username atau email<input class="field mt-2" name="login" autocomplete="username" required></label>
+      <label class="block text-sm">Password<input class="field mt-2" name="password" type="password" autocomplete="current-password" required></label>
+      <p id="login-error" class="hidden rounded-lg bg-rose-950 p-3 text-sm text-rose-200"></p>
+      <button class="w-full rounded-lg bg-emerald-500 px-4 py-3 font-semibold text-slate-950 hover:bg-emerald-400">Login</button>
+    </form>
+  </section>
+</main>
+<script src="/assets/login.js" defer></script></body></html>

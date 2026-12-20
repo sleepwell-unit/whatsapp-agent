@@ -1,0 +1,14 @@
+<%- include('partials/head', { title: 'Invoice' }) %><%- include('partials/nav', { user, activePage }) %>
+<main class="app-main invoice-main space-y-6 px-5 py-8">
+  <section class="flex flex-wrap items-end justify-between gap-4"><div><p class="text-sm text-emerald-400">Finance</p><h1 class="mt-1 text-3xl font-bold">Invoice</h1><p class="mt-2 text-sm text-slate-400">Semua kolom dari data_invoice_payment. Klik nilai untuk mengedit.</p></div><span id="invoice-sync" class="text-xs text-slate-500">Memuat data...</span></section>
+  <section class="panel"><div class="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 class="text-lg font-semibold">Data invoice & pembayaran</h2><input id="invoice-search" class="field max-w-sm" placeholder="Cari nama atau nilai..."></div>
+    <div class="clients-table-wrap invoice-table-wrap"><table class="clients-table invoice-table"><thead><tr id="invoice-head"></tr></thead><tbody id="invoice-rows"><tr><td class="empty-cell">Memuat data invoice...</td></tr></tbody></table></div>
+  </section>
+</main>
+<div id="wa-history-modal" class="chat-modal" hidden>
+  <section class="chat-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="wa-history-title">
+    <header class="chat-modal-header"><h2 id="wa-history-title" class="text-lg font-semibold">Riwayat chat</h2><button id="wa-history-close" class="chat-modal-close" type="button" aria-label="Tutup riwayat">×</button></header>
+    <div id="wa-history-messages" class="chat-modal-messages"><p class="text-sm text-slate-500">Pilih nomor WhatsApp.</p></div>
+  </section>
+</div>
+<script src="/assets/invoice.js?v=20261218-4" defer></script></body></html>

@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.example
+auth_info_baileys/
+.app-data/
+database/imports/
+*.log
+.DS_Store

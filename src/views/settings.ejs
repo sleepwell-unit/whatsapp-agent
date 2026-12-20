@@ -1,0 +1,15 @@
+<%- include('partials/head', { title: 'Pengaturan' }) %><%- include('partials/nav', { user, activePage }) %>
+<main class="app-main space-y-8 px-5 py-8">
+  <section><p class="text-sm text-emerald-400">Akun administrator</p><h1 class="mt-1 text-3xl font-bold">Pengaturan</h1><p class="mt-2 text-sm text-slate-400">Kelola keamanan akun Anda.</p></section>
+  <section class="panel settings-panel">
+    <div class="mb-6"><h2 class="text-lg font-semibold">Ganti password</h2><p class="mt-1 text-sm text-slate-400">Gunakan password baru minimal 8 karakter.</p></div>
+    <form id="password-form" class="settings-form">
+      <label class="block text-sm">Password saat ini<input class="field mt-2" name="currentPassword" type="password" autocomplete="current-password" required></label>
+      <label class="block text-sm">Password baru<input class="field mt-2" name="newPassword" type="password" autocomplete="new-password" minlength="8" required></label>
+      <label class="block text-sm">Konfirmasi password baru<input class="field mt-2" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label>
+      <p id="password-message" class="settings-message" role="status" aria-live="polite"></p>
+      <button class="btn-primary" type="submit">Simpan password baru</button>
+    </form>
+  </section>
+</main>
+<script src="/assets/settings.js" defer></script></body></html>

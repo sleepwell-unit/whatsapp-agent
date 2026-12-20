@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title><%= title %> · WhatsApp Lead Desk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('whatsapp-dashboard-theme')||'dark'}catch{document.documentElement.dataset.theme='dark'}</script>
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/theme.js" defer></script>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100">
+<%
+  const invoiceData = sections.find(section => section.title === 'Invoice & Payment')?.values || {};
+  const paymentItems = [
+    { label: '1st Payment (DP)', value: invoiceData.first_payment },
+    { label: '2nd Payment (DP)', value: invoiceData.second_payment },
+    { label: 'Pelunasan', value: invoiceData.pelunasan }
+  ].filter(item => item.value !== null && item.value !== undefined && (typeof item.value !== 'string' || item.value.trim() !== ''));
+  const parseAmount = value => {
+    if (typeof value === 'number') return Number.isFinite(value) ? value : 0;
+    let raw = String(value ?? '').trim().replace(/\s/g, '');
+    if (raw.includes(',') && raw.includes('.')) raw = raw.replace(/\./g, '').replace(',', '.');
+    else if (raw.includes(',')) raw = raw.replace(',', '.');
+    else if (/^-?\d{1,3}(\.\d{3})+$/.test(raw)) raw = raw.replace(/\./g, '');
+    const amount = Number(raw);
+    return Number.isFinite(amount) ? amount : 0;
+  };
+  const invoiceSubtotal = paymentItems.reduce((sum, item) => sum + parseAmount(item.value), 0);
+  const formatRupiah = value => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(value);
+  const invoicePackage = String(invoiceData.package ?? '').trim();
+  const parsedInvoiceDate = invoiceData.created_date ? new Date(invoiceData.created_date) : null;
+  const invoiceDate = parsedInvoiceDate && !Number.isNaN(parsedInvoiceDate.getTime())
+    ? parsedInvoiceDate.toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' })
+    : '';
+  const invoiceAvailable = Boolean(invoicePackage || paymentItems.length);
+%>
+<main class="public-client-main space-y-6 px-5 py-8">
+  <header class="public-client-header">
+    <a class="sidebar-brand" href="/" aria-label="Akur Art Photo">
+      <span class="brand-mark">W</span>
+      <span><strong>Akur Art Photo</strong><small>Client Template</small></span>
+    </a>
+    <div class="public-client-header-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Ganti tema">
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.7 8.7 0 1 0 12 12Z"/></svg>
+        <span class="theme-label">Bright mode</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="public-client-hero panel">
+    <div>
+      <h1 class="mt-1 text-3xl font-bold"><%= title %></h1>
+    </div>
+    <div class="public-client-contact">
+      <span class="text-xs text-slate-500">WhatsApp</span>
+      <strong><%= client.no_wa || 'Belum tersedia' %></strong>
+    </div>
+  </section>
+
+  <section class="grid gap-5 lg:grid-cols-2">
+    <% sections.forEach(section => {
+      const entries = section.values
+        ? Object.entries(section.values).filter(([key, value]) =>
+            key !== 'no' &&
+            key !== 'rate_harga' &&
+            value !== null && value !== undefined && value !== ''
+          )
+        : [];
+    %>
+      <article class="panel public-data-section">
+        <header class="public-data-heading">
+          <div><p class="text-xs uppercase tracking-wider text-emerald-400">Client Details</p><h2 class="mt-1 text-lg font-semibold"><%= section.title %></h2></div>
+          <% if (section.title === 'Invoice & Payment') { %>
+            <span class="badge <%= invoiceAvailable ? 'badge-green' : 'badge-muted' %>"><%= invoiceAvailable ? 'Tersedia' : 'Belum tersedia' %></span>
+          <% } else { %>
+            <span class="badge badge-muted"><%= entries.length %> kolom</span>
+          <% } %>
+        </header>
+        <% if (section.title === 'Invoice & Payment') { %>
+          <% if (invoiceAvailable) { %><button class="invoice-open-link" type="button" data-open-invoice>Buka Invoice</button><% }
+             else { %><p class="text-sm text-slate-500">Belum ada data invoice atau pembayaran.</p><% } %>
+        <% } else { %>
+        <dl class="public-data-grid">
+          <% if (!entries.length) { %>
+            <div class="public-data-field"><dd class="text-slate-500">Belum ada data <%= section.title.toLowerCase() %>.</dd></div>
+          <% } %>
+          <% entries.forEach(([key, value]) => { %>
+            <div class="public-data-field">
+              <dt><%= key.replace(/_/g, ' ') %></dt>
+              <dd>
+                <% if (typeof value === 'boolean') { %>
+                  <span class="public-boolean-indicator <%= value ? 'is-true' : 'is-false' %>" role="img" aria-label="<%= value ? 'TRUE' : 'FALSE' %>" title="<%= value ? 'TRUE' : 'FALSE' %>"><%= value ? '✓' : '×' %></span>
+                <% } else if (typeof value === 'string' && /^https?:\/\//i.test(value)) { %>
+                  <a class="public-template-link" href="<%= value %>" target="_blank" rel="noopener noreferrer">Buka link</a>
+                  <span class="public-template-raw"><%= value %></span>
+                <% } else { %>
+                  <span class="public-template-value"><%= value %></span>
+                <% } %>
+              </dd>
+            </div>
+          <% }) %>
+        </dl>
+        <% } %>
+      </article>
+    <% }) %>
+  </section>
+</main>
+<% if (invoiceAvailable) { %>
+  <div id="invoice-modal" class="invoice-modal" hidden>
+    <section class="invoice-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="invoice-modal-title">
+      <header class="invoice-modal-header"><h2 id="invoice-modal-title">Invoice</h2><button id="invoice-modal-close" class="client-link-close" type="button" aria-label="Tutup">×</button></header>
+      <div class="invoice-modal-content">
+        <article class="invoice-paper" id="invoice-paper">
+          <div class="invoice-paper-topline"><div class="invoice-brand">AKUR <span>ART PHOTO</span></div><div class="invoice-heading">INVOICE</div></div>
+          <div class="invoice-client-row">
+            <div><span class="invoice-kicker">BILL TO</span><h3><%= title %></h3></div>
+            <% if (invoiceDate) { %><div class="invoice-date"><span class="invoice-kicker">DATE</span><strong><%= invoiceDate %></strong></div><% } %>
+          </div>
+          <% if (invoicePackage) { %><div class="invoice-package"><span class="invoice-kicker">PACKAGE</span><strong><%= invoicePackage %></strong></div><% } %>
+          <% if (paymentItems.length) { %>
+            <table class="invoice-payment-table"><thead><tr><th>PAYMENT</th><th>AMOUNT</th></tr></thead>
+              <tbody><% paymentItems.forEach(item => { %><tr><td><%= item.label %></td><td><%= formatRupiah(parseAmount(item.value)) %></td></tr><% }) %></tbody>
+            </table>
+          <% } %>
+          <div class="invoice-totals">
+            <div><span>SUBTOTAL</span><strong><%= formatRupiah(invoiceSubtotal) %></strong></div>
+            <div><span>Tax</span><strong><%= formatRupiah(0) %></strong></div>
+            <div class="invoice-grand-total"><span>TOTAL</span><strong><%= formatRupiah(invoiceSubtotal) %></strong></div>
+          </div>
+          <p class="invoice-thank-you">Terima kasih telah mempercayakan momen spesial Anda kepada kami.</p>
+        </article>
+      </div>
+      <footer class="invoice-modal-actions"><button id="invoice-save-pdf" class="invoice-save-pdf" type="button">Simpan ke PDF</button></footer>
+    </section>
+  </div>
+<% } %>
+<script>
+  const invoiceModal=document.querySelector('#invoice-modal');
+  document.querySelector('[data-open-invoice]')?.addEventListener('click',()=>{invoiceModal.hidden=false;});
+  const closeInvoice=()=>{if(invoiceModal)invoiceModal.hidden=true;document.body.classList.remove('invoice-printing');};
+  document.querySelector('#invoice-modal-close')?.addEventListener('click',closeInvoice);
+  invoiceModal?.addEventListener('click',event=>{if(event.target===invoiceModal)closeInvoice();});
+  document.querySelector('#invoice-save-pdf')?.addEventListener('click',()=>{document.body.classList.add('invoice-printing');window.print();});
+  window.addEventListener('afterprint',()=>document.body.classList.remove('invoice-printing'));
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&invoiceModal&&!invoiceModal.hidden)closeInvoice();});
+</script>
+</body></html>

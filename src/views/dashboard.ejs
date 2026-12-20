@@ -1,0 +1,19 @@
+﻿<%- include('partials/head', { title: 'Dashboard' }) %><%- include('partials/nav', { user, activePage }) %>
+<main class="app-main space-y-8 px-5 py-8">
+  <section class="flex flex-wrap items-end justify-between gap-4"><div><p class="text-sm text-emerald-400">Ringkasan operasional</p><h1 class="mt-1 text-3xl font-bold">Dashboard</h1></div><p class="text-sm text-slate-400">Halo, <%= user.fullName || user.username %></p></section>
+  <section id="chats-metrics" class="space-y-4">
+    <div class="flex items-center gap-3"><span class="group-icon chat-group-icon">◉</span><div><h2 class="text-lg font-semibold">Tren percakapan</h2><p class="text-xs text-slate-500">Jumlah pesan masuk per topik dan bulan (12 bulan terakhir)</p></div></div>
+    <article class="panel"><canvas id="questions-chart" height="110"></canvas></article>
+  </section>
+  <section id="clients-metrics" class="space-y-4">
+    <div class="flex items-center gap-3"><span class="group-icon client-group-icon">♧</span><div><h2 class="text-lg font-semibold">Clients</h2><p class="text-xs text-slate-500">Ringkasan performa client</p></div></div>
+    <div class="client-summary-grid grid gap-6">
+      <article class="panel"><div class="mb-4 flex items-center justify-between"><h3 class="text-base font-semibold">Ringkasan Clients</h3><span class="text-xs text-slate-500">Deal, selesai, dan total</span></div><canvas id="clients-chart" height="150"></canvas></article>
+      <article class="panel"><h3 class="mb-4 text-base font-semibold">Percakapan terbaru</h3><div id="recent-list" class="space-y-3"><p class="text-sm text-slate-500">Memuat data…</p></div></article>
+    </div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="/assets/dashboard.js" defer></script></body></html>
+
+
+
