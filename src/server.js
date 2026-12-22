@@ -29,7 +29,6 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use('/assets', express.static(path.join(dirname, 'public')));
 
-app.get('/health', (_req, res) => res.status(200).send('ok'));
 app.get('/login', (req, res) => res.render('login'));
 app.use('/api/auth', authRoutes);
 app.get('/clients/template/:slug', async (req, res, next) => {

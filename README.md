@@ -42,38 +42,6 @@ Gunakan reverse proxy HTTPS (misalnya Nginx + Let's Encrypt) ke port aplikasi. S
 
 Perintah operasional: `pm2 logs whatsapp-lead-dashboard`, `pm2 restart whatsapp-lead-dashboard`, `pm2 stop whatsapp-lead-dashboard`.
 
-## Deployment Cloudflare Containers
-
-Project ini memakai Express dan Baileys, jadi deploy sebagai **Cloudflare Container** yang diteruskan oleh Worker. Worker biasa/Pages tidak cocok untuk server ini. Satu instance dipakai untuk menjaga satu sesi WhatsApp.
-
-1. Pasang dan jalankan Docker Desktop. Pastikan `docker info` berhasil.
-2. Dari root project, jalankan `npm install` agar Wrangler tercatat di lockfile.
-3. Simpan secret di Worker Cloudflare (jangan commit ke repository):
-
-   ```powershell
-   npx wrangler secret put SUPABASE_URL
-   npx wrangler secret put SUPABASE_SECRET_KEY
-   npx wrangler secret put JWT_SECRET
-   npx wrangler secret put ADMIN_USERNAME
-   npx wrangler secret put ADMIN_EMAIL
-   npx wrangler secret put ADMIN_PASSWORD
-   # Opsional:
-   npx wrangler secret put OPENAI_API_KEY
-   ```
-
-   Jika project Supabase Anda memakai key lama, simpan sebagai `SUPABASE_SERVICE_ROLE_KEY` sebagai pengganti `SUPABASE_SECRET_KEY`.
-4. Login ke akun Cloudflare dan deploy:
-
-   ```powershell
-   npx wrangler login
-   npm run deploy:cloudflare
-   ```
-
-5. Buka URL `*.workers.dev` yang dicetak Wrangler, login, lalu scan QR di halaman WhatsApp. Setelah deploy pertama, tunggu provisioning container beberapa menit.
-
-**Catatan sesi WhatsApp:** disk Container Cloudflare bersifat sementara secara default. File Baileys dan preferensi chatbot yang ditulis lokal dapat hilang saat instance dihentikan atau dipindahkan, sehingga WhatsApp mungkin perlu dipasangkan ulang. Pengaturan ini mempertahankan satu container aktif selama mungkin, tetapi tidak menjamin file tersebut awet. Untuk penggunaan rutin, pindahkan penyimpanan Baileys dan preferensi chatbot ke penyimpanan persisten (contohnya R2 yang dipasang melalui FUSE) sebelum mengandalkan deployment ini. Database aplikasi utama tetap berada di Supabase.
-
-Worker meneruskan request ke container; secret diteruskan sebagai environment variable saat container mulai. Batasi akses dashboard dengan kata sandi admin yang kuat dan jangan menaruh key Supabase di kode Worker.
 
 ## Endpoint utama
 
