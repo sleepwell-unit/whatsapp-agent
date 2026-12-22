@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "whatsapp-lead-dashboard",
+  "name": "whatsapp-agent",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-22",
   "compatibility_flags": ["nodejs_compat"],
@@ -10,6 +10,16 @@
       "image": "./Dockerfile",
       "instance_type": "lite",
       "max_instances": 1
+    },
+    {
+      "name": "whatsapp-agent-durable",
+      "class_name": "WhatsAppDashboardDurableContainer",
+      "scheduling_policy": "durable_object",
+      "images": {
+        "base": {
+          "dockerfile": "./Dockerfile"
+        }
+      }
     }
   ],
   "durable_objects": {
@@ -17,11 +27,19 @@
       {
         "name": "DASHBOARD_CONTAINER",
         "class_name": "WhatsAppDashboardContainer"
+      },
+      {
+        "name": "DASHBOARD_CONTAINER_V2",
+        "class_name": "WhatsAppDashboardDurableContainer"
       }
     ]
   },
   "exports": {
     "WhatsAppDashboardContainer": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    },
+    "WhatsAppDashboardDurableContainer": {
       "type": "durable-object",
       "storage": "sqlite"
     }

@@ -60,9 +60,13 @@ export class WhatsAppDashboardContainer extends DurableObject {
   }
 }
 
+// Containers already created with the legacy scheduling policy cannot change
+// policy in place. This new class is attached to a replacement application.
+export class WhatsAppDashboardDurableContainer extends WhatsAppDashboardContainer {}
+
 export default {
   async fetch(request, env) {
-    const id = env.DASHBOARD_CONTAINER.idFromName(INSTANCE_NAME);
-    return env.DASHBOARD_CONTAINER.get(id).fetch(request);
+    const id = env.DASHBOARD_CONTAINER_V2.idFromName(INSTANCE_NAME);
+    return env.DASHBOARD_CONTAINER_V2.get(id).fetch(request);
   }
 };
